@@ -173,3 +173,26 @@ The following activities were completed:
 - Established the tools required for process correlation and timeline reconstruction.
 
 **Investigation Status:** Preparation Completed – Ready for Initial Access Investigation.
+## 11. Investigation Evidence
+
+The following screenshots document the forensic preparation and initial log analysis process.
+
+### 11.1 Incident Files
+
+![Incident Files](../../Evidence/01-Preparation/Incident-Files.png.png)
+
+### 11.2 PCAP Integrity Verification
+
+![PCAP SHA256](../../Evidence/01-Preparation/PCAP-SHA256.png.png)
+
+### 11.3 EvtxECmd Analysis – Screenshot 1
+
+![EvtxECmd Results](../../Evidence/01-Preparation/EvtxECmd-Results.png%20(2).png)
+
+### 11.4 EvtxECmd Analysis – Screenshot 2
+
+![EvtxECmd Results](../../Evidence/01-Preparation/EvtxECmd-Results.png.png)
+
+### 11.5 Timeline Analysis
+
+![Timeline Explorer](../../Evidence/01-Preparation/Timeline-Analysis.png.png)
