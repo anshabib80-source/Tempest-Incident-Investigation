@@ -113,3 +113,32 @@ Investigating subsequent endpoint and network events is essential to determine w
 - Related network connections.
 
 **Status:** Reverse SOCKS Proxy Identified – Privilege Escalation Investigation in Progress.
+
+## 7. Evidence and Visual Analysis
+
+The following screenshots document executable-related activity investigated during the privilege escalation phase.
+
+### 7.1 Malicious Final Executable – Evidence 1
+![Malicious Final Executable 1](../../Evidence/06-Privilege-Escalation/malicious.final.exe.2.png)
+
+### 7.2 Malicious Final Executable – Evidence 2
+![Malicious Final Executable 2](../../Evidence/06-Privilege-Escalation/malicious.final.exe.3.png)
+
+### 7.3 SPF Executable – Evidence
+![SPF Executable](../../Evidence/06-Privilege-Escalation/malicious.spf.exe.1.png)
+
+### 7.4 SPF Executable Execution
+![SPF Executable Execution](../../Evidence/06-Privilege-Escalation/spf.exe.execution.4.png)
+
+## 8. Evidence Correlation
+
+These screenshots support the investigation of executable-related activity during this phase.
+
+The analysis should correlate:
+- Executable names and file paths.
+- Process creation events.
+- Parent and child process relationships.
+- Execution timestamps.
+- User context and privilege level.
+
+Executable names alone do not confirm privilege escalation. The actual process details and security context must support any conclusion.
