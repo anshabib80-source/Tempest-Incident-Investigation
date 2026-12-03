@@ -95,3 +95,57 @@ However, domain and IP identification alone does not establish the exact purpose
 - Correlation between endpoint processes and network connections.
 
 **Status:** Network Indicators Identified – Packet-Level Investigation Required.
+## 7. Evidence and Visual Analysis
+
+The following screenshots document network indicators and traffic characteristics associated with the malicious document and its Stage 2 payload.
+
+### 7.1 Malicious Connection
+
+![Malicious Connection](../../Evidence/04-Network-Traffic/malicious.connection.1.png.png)
+
+This evidence is used to examine the network connection associated with the malicious activity.
+
+### 7.2 Malicious URL
+
+![Malicious URL](../../Evidence/04-Network-Traffic/malicious.URL.2.png.png)
+
+This screenshot documents a suspicious URL identified during the network investigation.
+
+### 7.3 Malicious URL – Wireshark Analysis
+
+![Malicious URL Wireshark](../../Evidence/04-Network-Traffic/malicious.URL.Wireshark.3.png.png)
+
+Wireshark provides packet-level visibility that helps investigate the suspicious URL and its associated network communication.
+
+### 7.4 Binary Parameters
+
+![Binary Parameters](../../Evidence/04-Network-Traffic/binary.paramter.4.png.png)
+
+This screenshot documents parameters associated with the binary. These details can help investigate how the payload was accessed or executed.
+
+### 7.5 Malicious User-Agent – First Observation
+
+![Malicious User Agent 1](../../Evidence/04-Network-Traffic/malicious.user.agent.5.png.png)
+
+This evidence is relevant to examining the HTTP User-Agent value associated with suspicious network requests.
+
+### 7.6 Malicious User-Agent – Second Observation
+
+![Malicious User Agent 2](../../Evidence/04-Network-Traffic/malicious.user.agent.6.png)
+
+This additional screenshot provides further evidence for comparing HTTP User-Agent information during the investigation.
+
+## 8. Evidence Correlation
+
+The network evidence should be correlated with Sysmon events to establish relationships between endpoint activity and external communication.
+
+The investigation focuses on:
+
+- Suspicious URLs.
+- Network connections.
+- Binary-related parameters.
+- HTTP User-Agent values.
+- Communication timestamps.
+- Relevant domains and IP addresses.
+
+Actual IOC values should be documented in the IOC List after verification.
