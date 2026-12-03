@@ -141,3 +141,52 @@ This stage is particularly important because it helps distinguish initial payloa
 - Communication timestamps.
 
 **Status:** Internal Reconnaissance Identified – Command-Level Analysis Required.
+## 7. Evidence and Visual Analysis
+
+The following screenshots document command execution and encoded data observed during the internal reconnaissance stage.
+
+### 7.1 Command Execution – First Observation
+
+![Command 1](../../Evidence/05-Internal-Reconnaissance/command.1.png.png)
+
+### 7.2 Command Execution – Second Observation
+
+![Command 2](../../Evidence/05-Internal-Reconnaissance/command.2.png.png)
+
+### 7.3 Encoded Command – Evidence 1
+
+![Encoded Command 1](../../Evidence/05-Internal-Reconnaissance/encodded.command.3.png)
+
+### 7.4 Encoded Command – Evidence 2
+
+![Encoded Command 2](../../Evidence/05-Internal-Reconnaissance/encodded.command.4.png)
+
+### 7.5 Encoded Command – Evidence 3
+
+![Encoded Command 3](../../Evidence/05-Internal-Reconnaissance/encodded.command.5.png)
+
+### 7.6 Encoded Command – Evidence 4
+
+![Encoded Command 4](../../Evidence/05-Internal-Reconnaissance/encodded.command.6.png)
+
+### 7.7 Encoded Command – Evidence 5
+
+![Encoded Command 5](../../Evidence/05-Internal-Reconnaissance/encodded.command.7.png)
+
+### 7.8 Encoded Command – Evidence 6
+
+![Encoded Command 6](../../Evidence/05-Internal-Reconnaissance/encodded.command.8.png)
+
+## 8. Evidence Correlation
+
+The command execution screenshots and encoded data provide evidence for investigating the attacker's internal reconnaissance activity.
+
+The analysis should correlate:
+
+- Commands observed in network traffic.
+- Encoded command data.
+- Decoded command content.
+- Command execution timestamps.
+- Related Sysmon process events.
+
+The exact commands and their outputs should be documented based on the verified forensic evidence.
