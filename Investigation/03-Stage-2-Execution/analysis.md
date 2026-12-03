@@ -96,3 +96,34 @@ The relationship between `explorer.exe` and its child processes is particularly 
 - Correlation with subsequent network activity.
 
 **Status:** Stage 2 Execution Identified – Detailed Process Analysis Pending.
+## Evidence and Visual Analysis
+
+The following screenshots document process execution activity and DNS-related observations during the Stage 2 execution phase.
+
+### 1. Child Process Investigation – First Observation
+
+![Child Process Investigation 1](../../Evidence/03-Stage-2-Execution/childprocess1.png.png)
+
+### 2. Child Process Investigation – Additional Observation
+
+![Child Process Investigation 2](../../Evidence/03-Stage-2-Execution/childprocess2.png.png)
+
+These screenshots support the investigation of child processes associated with the execution chain.
+
+### 3. DNS Resolver Domain
+
+![Resolver Domain](../../Evidence/03-Stage-2-Execution/resolver.domain4.png)
+
+This evidence is relevant to investigating DNS activity observed during the execution stage.
+
+### 4. Malicious Domain Resolution
+
+![Malicious Domain Resolution](../../Evidence/03-Stage-2-Execution/resolver.malicious.domain3.png.png)
+
+This screenshot documents a DNS-related observation associated with the suspected malicious domain.
+
+## Evidence Correlation
+
+Process execution and DNS observations should be correlated using timestamps and available process information to reconstruct the Stage 2 execution chain.
+
+The exact decoded command and confirmed domain indicators should be documented separately using the
