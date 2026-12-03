@@ -145,3 +145,35 @@ Combining these sources helps reconstruct the attacker's post-exploitation activ
 - Exact forensic timestamps.
 
 **Status:** SYSTEM-Level Compromise Confirmed – Persistence Investigation Required.
+
+## 7. Evidence and Visual Analysis
+
+The following screenshots document user account activity, command execution, and persistence-related findings investigated during the final stage of the incident.
+
+### 7.1 User-Related Command Execution
+![User Command Execution](../../Evidence/07-Fully-Owned-Machine/command.add.users.4.png)
+
+### 7.2 Malicious User – Evidence 1
+![Malicious User 1](../../Evidence/07-Fully-Owned-Machine/malicious.user.1.png)
+
+### 7.3 Malicious User – Evidence 2
+![Malicious User 2](../../Evidence/07-Fully-Owned-Machine/malicious.user.2.png)
+
+### 7.4 Persistence Technique
+![Persistence Technique](../../Evidence/07-Fully-Owned-Machine/persistent.technique.5.png)
+
+### 7.5 User Accounts
+![User Accounts](../../Evidence/07-Fully-Owned-Machine/users.accounts.3.png)
+
+## 8. Evidence Correlation
+
+These screenshots support the investigation of user account activity and potential persistence mechanisms.
+
+The analysis should correlate:
+- Commands used to create or modify user accounts.
+- Account names and associated privileges.
+- Relevant process creation events.
+- Persistence-related artifacts.
+- Execution timestamps and user security context.
+
+The exact persistence mechanism and its impact should be confirmed from the underlying forensic evidence before drawing final conclusions.
