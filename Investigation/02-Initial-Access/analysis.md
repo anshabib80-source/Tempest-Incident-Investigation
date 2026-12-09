@@ -36,9 +36,9 @@ One inconsistency worth recording rather than smoothing over: the grid's `Proces
 
 ### Evidence
 
-![Malicious document](../../Evidence/02-Initial-Access/Malicious-Document1.png.png)
+![Malicious document](../../Evidence/02-Initial-Access/Malicious-Document1.png)
 
-![Word execution](../../Evidence/02-Initial-Access/Word-Execution2.png.png)
+![Word execution](../../Evidence/02-Initial-Access/Word-Execution2.png)
 
 ## 3. The child process
 
@@ -58,7 +58,7 @@ The tail is a path traversal ending at `Windows\System32\mpsigstub.exe`. `mpsigs
 
 ### Evidence
 
-![Child process creation](../../Evidence/02-Initial-Access/Sysmon-Process-Creation3.png.png)
+![Child process creation](../../Evidence/02-Initial-Access/Sysmon-Process-Creation3.png)
 
 ## 4. Decoding the payload
 
@@ -80,7 +80,7 @@ That single line does two jobs. Downloading into the Startup folder means whatev
 
 ### Evidence
 
-![CyberChef Base64 decode](../../Evidence/02-Initial-Access/Sysmon-Process-Creation4.png.png)
+![CyberChef Base64 decode](../../Evidence/02-Initial-Access/Sysmon-Process-Creation4.png)
 
 ## 5. What is proven and what is inferred
 

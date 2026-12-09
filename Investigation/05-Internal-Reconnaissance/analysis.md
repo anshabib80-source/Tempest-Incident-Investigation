@@ -15,7 +15,7 @@ The commands in this stage were recovered by decoding the `q` parameter of the C
 | 7 | `dir C:\Users\benimaru\documents` | no listing captured in this screenshot |
 | 8 | `cat C:\Users\Benimaru\Desktop\automation.ps1` | the script body, including a credential |
 
-Evidence: [command.1.png.png](../../Evidence/05-Internal-Reconnaissance/command.1.png.png), [command.2.png.png](../../Evidence/05-Internal-Reconnaissance/command.2.png.png), [encodded.command.3.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.3.png), [encodded.command.4.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.4.png), [encodded.command.5.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.5.png), [encodded.command.6.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.6.png), [encodded.command.7.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.7.png), [encodded.command.8.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.8.png)
+Evidence: [command.1.png](../../Evidence/05-Internal-Reconnaissance/command.1.png), [command.2.png](../../Evidence/05-Internal-Reconnaissance/command.2.png), [encodded.command.3.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.3.png), [encodded.command.4.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.4.png), [encodded.command.5.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.5.png), [encodded.command.6.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.6.png), [encodded.command.7.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.7.png), [encodded.command.8.png](../../Evidence/05-Internal-Reconnaissance/encodded.command.8.png)
 
 ## What the operator was after
 
@@ -35,7 +35,7 @@ Sysmon Event ID 1 at `2022-06-20 17:18:48.723`, filtered on `ch.exe`, gives:
 
 The process has no company, description or original filename recorded, so it is unsigned or stripped. The arguments ask for a reverse SOCKS proxy back to the delivery host, which turns the infected host into an entry point for anything the operator wants to reach inside the network without sending a new tool to the machine.
 
-Evidence: [reverse.socks .7.png](../../Evidence/05-Internal-Reconnaissance/reverse.socks%20.7.png)
+Evidence: [reverse.socks.7.png](../../Evidence/05-Internal-Reconnaissance/reverse.socks.7.png)
 
 ## What this does not show
 

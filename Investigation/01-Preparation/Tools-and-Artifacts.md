@@ -24,7 +24,7 @@ Two data sources come out of this: endpoint telemetry (`sysmon.evtx`, `windows.e
 
 ### Evidence
 
-![Incident files](../../Evidence/01-Preparation/Incident-Files.png.png)
+![Incident files](../../Evidence/01-Preparation/Incident-Files.png)
 
 ## 3. Integrity hashes
 
@@ -46,7 +46,7 @@ Hashing the artifacts records what was analysed. It does not by itself prove cha
 
 ### Evidence
 
-![PCAP SHA256](../../Evidence/01-Preparation/PCAP-SHA256.png.png)
+![PCAP SHA256](../../Evidence/01-Preparation/PCAP-SHA256.png)
 
 ## 4. Parsing the event logs
 
@@ -73,9 +73,9 @@ Both files end within about a minute of each other on `2022-06-20`, which sets t
 
 ### Evidence
 
-![EvtxECmd results, sysmon](../../Evidence/01-Preparation/EvtxECmd-Results.png.png)
+![EvtxECmd results, sysmon](../../Evidence/01-Preparation/EvtxECmd-Results.png)
 
-![EvtxECmd results, windows](../../Evidence/01-Preparation/EvtxECmd-Results.png%20(2).png)
+![EvtxECmd results, windows](../../Evidence/01-Preparation/EvtxECmd-Results-2.png)
 
 ## 5. Sysmon event distribution
 
@@ -119,7 +119,7 @@ Read as a sequence, these are account and group enumeration, a listening-port ch
 
 ### Evidence
 
-![Timeline Explorer](../../Evidence/01-Preparation/Timeline-Analysis.png.png)
+![Timeline Explorer](../../Evidence/01-Preparation/Timeline-Analysis.png)
 
 ## 7. What preparation established
 

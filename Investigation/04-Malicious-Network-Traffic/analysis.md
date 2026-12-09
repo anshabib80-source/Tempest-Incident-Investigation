@@ -30,7 +30,7 @@ The source ports step through 51809, 51830, 51831, 51835, 51870, 51872, 51957, 5
 
 Two details are worth keeping. The URI in the first request is `free_magicul.es`, which is not the name of the document on disk (`free_magicales.docx`); the server path and the local filename differ. And `first.exe` is fetched twice by two different user agents, once through the CryptoAPI stack and once through `certutil`, which is the same download seen from both the macro and the command line.
 
-Evidence: [malicious.URL.2.png.png](../../Evidence/04-Network-Traffic/malicious.URL.2.png.png)
+Evidence: [malicious.URL.2.png](../../Evidence/04-Network-Traffic/malicious.URL.2.png)
 
 ## The document's own traffic
 
@@ -48,7 +48,7 @@ Host: phishteam.xyz
 
 Frame 11, 280 bytes. The `Authorization: Bearer` value is not reproduced here. Its presence means the document was handing a token to a host that is not a Microsoft service, which is the point where the traffic stops looking like Office and starts looking like an implant channel.
 
-Evidence: [malicious.URL.Wireshark.3.png.png](../../Evidence/04-Network-Traffic/malicious.URL.Wireshark.3.png.png)
+Evidence: [malicious.URL.Wireshark.3.png](../../Evidence/04-Network-Traffic/malicious.URL.Wireshark.3.png)
 
 ## Command and control
 
@@ -70,7 +70,7 @@ Three facts follow from those headers. The client identifies itself as `Nim http
 
 Brim, query `_path=="http" resolvecyber.xyz id.resp_p==80 | cut ts, host, uri, id.resp_p, user_agent, method | sort ts`, shows the beacon repeating every few seconds between `17:15:14.306` and `17:17:52.508` and beyond, always `GET`, always the same path, always the same user agent. That regularity is the check-in.
 
-Evidence: [binary.paramter.4.png.png](../../Evidence/04-Network-Traffic/binary.paramter.4.png.png), [malicious.user.agent.5.png.png](../../Evidence/04-Network-Traffic/malicious.user.agent.5.png.png), [malicious.user.agent.6.png](../../Evidence/04-Network-Traffic/malicious.user.agent.6.png)
+Evidence: [binary.paramter.4.png](../../Evidence/04-Network-Traffic/binary.paramter.4.png), [malicious.user.agent.5.png](../../Evidence/04-Network-Traffic/malicious.user.agent.5.png), [malicious.user.agent.6.png](../../Evidence/04-Network-Traffic/malicious.user.agent.6.png)
 
 ## The tunnel
 
@@ -82,7 +82,7 @@ Separately from the HTTP beacon, Sysmon records a second network path opened fro
 
 `ch.exe` was downloaded from the same delivery host a few minutes earlier, and `167.71.199.191` is that host's address, not the C2 address. The `client ... R:socks` arguments are the client form of a reverse SOCKS tunnel: the host dials out and the operator gets a proxy into the internal network through it. The repository holds no copy of the binary and no hash, so the tool is identified from its arguments, not from the file.
 
-Evidence: [reverse.socks .7.png](../../Evidence/05-Internal-Reconnaissance/reverse.socks%20.7.png)
+Evidence: [reverse.socks.7.png](../../Evidence/05-Internal-Reconnaissance/reverse.socks.7.png)
 
 ## What this does not show
 

@@ -14,7 +14,7 @@ Sysmon attributes the file creation to `C:\Windows\SysWOW64\sdiagnhost.exe`, pro
 
 Writing into `Startup` is the persistence decision, not an incidental download. Anything placed in that folder runs at logon for that user. The writing process being a Windows diagnostic binary in `SysWOW64` is what makes the event worth pulling out of the 2,559 Sysmon records.
 
-Evidence: [childprocess1.png.png](../../Evidence/03-Stage-2-Execution/childprocess1.png.png)
+Evidence: [childprocess1.png](../../Evidence/03-Stage-2-Execution/childprocess1.png)
 
 **2. `certutil` is used as the downloader (Sysmon Event ID 1).**
 
@@ -26,7 +26,7 @@ The command line recorded for the child process:
 
 `certutil -urlcache -split -f` fetches a remote file with a binary that is already on every Windows host, so the download needs no added tooling. The destination is `C:\Users\Public\Downloads`, a directory every local user can write to. The same view shows `whoami.exe` in the following rows, so the operator's enumeration starts immediately after the download.
 
-Evidence: [childprocess2.png.png](../../Evidence/03-Stage-2-Execution/childprocess2.png.png)
+Evidence: [childprocess2.png](../../Evidence/03-Stage-2-Execution/childprocess2.png)
 
 **3. The downloaded binary resolves the C2 domain (Sysmon Event ID 22).**
 
@@ -44,13 +44,13 @@ Evidence: [resolver.domain4.png](../../Evidence/03-Stage-2-Execution/resolver.do
 
 Query `http resolvecyber.xyz | sort ts` over `capture.pcapng` (152.1 KB, 19 minutes of traffic, window Jun 20 2022 17:11:26 to 17:30:51) returns requests from `192.168.254.107` to `167.71.222.162:80` starting at `17:15:14.306`, with the URI `/9ab62b5` and then `/9ab62b5?q=...`.
 
-Evidence: [resolver.malicious.domain3.png.png](../../Evidence/03-Stage-2-Execution/resolver.malicious.domain3.png.png)
+Evidence: [resolver.malicious.domain3.png](../../Evidence/03-Stage-2-Execution/resolver.malicious.domain3.png)
 
 **5. The `q` parameter is Base64, and it carries command output.**
 
 Decoded with CyberChef's From Base64 operation, the first captured value reads `whoami - tempest\benimaru`. The query string is not a random identifier; it is the result of a command being sent back to the server. The full command sequence is in [05 - Internal Reconnaissance](../05-Internal-Reconnaissance/analysis.md).
 
-Evidence: [command.1.png.png](../../Evidence/05-Internal-Reconnaissance/command.1.png.png)
+Evidence: [command.1.png](../../Evidence/05-Internal-Reconnaissance/command.1.png)
 
 ## Ordering
 

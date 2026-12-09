@@ -38,7 +38,7 @@ The investigation is organized into the following stages:
 
 | Stage | Investigation |
 |---|---|
-| 01 | Incident Overview |
+| 01 | Preparation – Tools and Artifacts |
 | 02 | Initial Access – Malicious Document |
 | 03 | Stage 2 Execution |
 | 04 | Malicious Network Traffic |
@@ -61,7 +61,6 @@ Tempest-Incident-Investigation/
 │   └── 07-Fully-Owned-Machine/
 │
 ├── Investigation/
-│   ├── 01-Incident-Overview/
 │   ├── 01-Preparation/
 │   ├── 02-Initial-Access/
 │   ├── 03-Stage-2-Execution/
@@ -75,7 +74,6 @@ Tempest-Incident-Investigation/
 
 ## Evidence & Investigation Reports
 
-- [Incident Overview](Investigation/01-Incident-Overview/README.md)
 - [Preparation – Tools and Artifacts](Investigation/01-Preparation/Tools-and-Artifacts.md)
 - [Initial Access Analysis](Investigation/02-Initial-Access/analysis.md)
 - [Stage 2 Execution Analysis](Investigation/03-Stage-2-Execution/analysis.md)
