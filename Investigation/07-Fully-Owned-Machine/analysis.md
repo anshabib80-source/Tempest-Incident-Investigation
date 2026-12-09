@@ -1,179 +1,51 @@
-# Fully-Owned Machine – Post-Exploitation Investigation
+# Stage 6 - Fully owned machine
 
-## 1. Investigation Overview
+With `SYSTEM` in hand the operator stopped looking for a way in and started making the host their own: two new accounts, an administrator, a reset password on the built-in account, and a service that runs the payload at every boot.
 
-During the final stage of the investigation, the attacker successfully obtained administrative-level access to the compromised workstation, ultimately gaining `NT AUTHORITY\SYSTEM` privileges.
+## Two accounts created by `SYSTEM`
 
-The investigation also identified unusual executions associated with the malicious C2 binary previously used during privilege escalation.
+Windows security event 4720 ("A new account was created") appears twice in the 198-record security log, both on `TEMPEST`:
 
-At this stage, the primary objective is to identify persistence mechanisms established by the attacker and investigate malicious activities performed after obtaining SYSTEM privileges.
+- `TEMPEST\shuna`, SID `S-1-5-21-349058839-1848105669-1528301110-1002`
+- `TEMPEST\shion`, SID `S-1-5-21-349058839-1848105669-1528301110-1003`
 
-## 2. Key Findings
+Sysmon shows how they were created. Both `net.exe user` command lines run as `NT AUTHORITY\SYSTEM` from `C:\Windows\system32`:
 
-The collected findings established that:
-
-- The attacker successfully gained SYSTEM privileges.
-- The security context of subsequent malicious executions appeared as `NT AUTHORITY\SYSTEM`.
-- Unusual process executions were associated with the malicious C2 binary.
-- The attacker established persistence mechanisms that require identification and documentation.
-
-## 3. Understanding SYSTEM-Level Access
-
-`NT AUTHORITY\SYSTEM` is a highly privileged built-in Windows security account used by the operating system.
-
-Obtaining SYSTEM-level access represents a significant escalation because it provides extensive privileges over the local workstation.
-
-In this incident, subsequent malicious executions must be investigated with particular attention to their security context.
-
-The SYSTEM execution context is an important indicator when correlating process activity and identifying actions performed after privilege escalation.
-
-## 4. Persistence Investigation
-
-Persistence allows an attacker to maintain access to a compromised system even after events such as user logoff or system restart.
-
-The investigation aims to identify all persistence mechanisms established during the attack.
-
-Potential persistence locations and mechanisms to examine include:
-
-- Registry Run Keys.
-- Scheduled Tasks.
-- Windows Services.
-- Startup Folder entries.
-- WMI Event Subscriptions.
-
-These are investigation areas, not confirmed techniques in this incident. Each identified mechanism must be supported by forensic evidence.
-
-## 5. Malicious C2 Binary Investigation
-
-The investigation identified unusual executions associated with the malicious C2 binary used during privilege escalation.
-
-The binary's child processes and related Sysmon events are important sources of evidence.
-
-The analysis focuses on:
-
-- Identifying the malicious binary.
-- Determining its execution path.
-- Identifying its child processes.
-- Examining process creation events.
-- Investigating associated file creation activity.
-- Identifying suspicious registry modifications.
-- Correlating its execution with network communication.
-
-## 6. Sysmon Investigation
-
-The following Sysmon events are particularly relevant:
-
-| Event ID | Event Type | Investigation Purpose |
-|---|---|---|
-| 1 | Process Creation | Identify malicious executions and child processes. |
-| 11 | File Creation | Identify files created by the malicious binary. |
-| 12 | Registry Object Added/Deleted | Investigate registry key creation or deletion. |
-| 13 | Registry Value Set | Identify registry modifications potentially associated with persistence. |
-
-The investigation should prioritize events associated with the malicious C2 binary and its execution timeframe.
-
-## 7. Windows Event Log Investigation
-
-Windows Event Logs provide additional visibility into system and security-related activities.
-
-They can help investigate:
-
-- Account modifications.
-- Security privilege changes.
-- Service installation.
-- Scheduled task creation.
-- Other administrative activities.
-
-Correlating these events with Sysmon telemetry helps establish whether suspicious system modifications were part of the attack.
-
-## 8. Network Investigation with Brim
-
-The packet capture remains an important source for investigating C2 communication after privilege escalation.
-
-The following Brim filter can be used to retrieve HTTP requests associated with the identified malicious domain:
-
-```text
-_path=="http" "<replace domain>" id.resp_p==<replace port> | cut ts, host, id.resp_p, uri | sort ts
+```
+"C:\Windows\system32\net.exe" user shuna <password>
+"C:\Windows\system32\net.exe" user shion <password>
 ```
 
-This allows investigators to examine:
+The passwords are in the command lines in the evidence and are not reproduced here. The same process list carries a `net.exe user Administrator` command with a new password, run by the same `SYSTEM` context, so the built-in administrator account was also re-credentialed rather than left alone.
 
-- Communication timestamps.
-- C2 hostnames.
-- Destination ports.
-- Requested URIs.
-- Network activity associated with the malicious binary.
+Evidence: [users.accounts.3.png](../../Evidence/07-Fully-Owned-Machine/users.accounts.3.png), [malicious.user.1.png](../../Evidence/07-Fully-Owned-Machine/malicious.user.1.png), [malicious.user.2.png](../../Evidence/07-Fully-Owned-Machine/malicious.user.2.png)
 
-## 9. Evidence Correlation
+## The new account is made an administrator
 
-The final investigation stage requires correlating three primary data sources:
+One command turns `shion` from an ordinary local account into an administrative one:
 
-**Sysmon:**
-- Process execution.
-- Child process relationships.
-- File creation.
-- Registry modifications.
+```
+"C:\Windows\system32\net.exe" localgroup administrators /add shion
+```
 
-**Windows Event Logs:**
-- Security-related activities.
-- Account and privilege changes.
-- Service and scheduled task activity.
+Run as `NT AUTHORITY\SYSTEM`, from `C:\Windows\system32`. This is the step that matters for the operator's persistence: `shuna` and `shion` are accounts the attacker chose and knows the password to, and at least one of them now sits in the local administrators group. From here the host can be re-entered with legitimate credentials over RDP, SMB or WinRM, without the document, the macro or the tunnel.
 
-**Packet Capture:**
-- C2 communication.
-- HTTP requests.
-- Network activity associated with the malicious binary.
+Evidence: [command.add.users.4.png](../../Evidence/07-Fully-Owned-Machine/command.add.users.4.png)
 
-Combining these sources helps reconstruct the attacker's post-exploitation activities and identify persistence mechanisms.
+## The payload is installed as a service
 
-## 10. Investigation Status
+```
+"C:\Windows\system32\sc.exe" \\TEMPEST create TempestUpdate binpath= C:\ProgramData\final.exe start= auto
+```
 
-**Confirmed Findings:**
-- The attacker obtained SYSTEM privileges.
-- Subsequent malicious executions appeared under the SYSTEM security context.
-- Unusual executions were associated with the malicious C2 binary.
-- Persistence mechanisms were identified as a primary investigation objective.
+Recorded at `2022-06-20 17:23:54.572`, run as `NT AUTHORITY\SYSTEM`. A service with `start= auto` runs the binary as `SYSTEM` at every boot, and the binary it points at is the same `C:\ProgramData\final.exe` that `spf.exe` escalated to in the previous stage. The name `TempestUpdate` reads like a machine update task.
 
-**Pending Detailed Documentation:**
-- Exact persistence mechanisms.
-- Registry keys and values.
-- Scheduled task names, if applicable.
-- Service names, if applicable.
-- Malicious binary details.
-- Child process execution chains.
-- Related C2 communication.
-- Exact forensic timestamps.
+That gives three separate holds on the host: the Startup-folder archive from stage 2, the accounts from this stage, and now a boot-time service. Removing any one of them leaves the other two.
 
-**Status:** SYSTEM-Level Compromise Confirmed – Persistence Investigation Required.
+Evidence: [persistent.technique.5.png](../../Evidence/07-Fully-Owned-Machine/persistent.technique.5.png)
 
-## 7. Evidence and Visual Analysis
+## What this does not show
 
-The following screenshots document user account activity, command execution, and persistence-related findings investigated during the final stage of the incident.
-
-### 7.1 User-Related Command Execution
-![User Command Execution](../../Evidence/07-Fully-Owned-Machine/command.add.users.4.png)
-
-### 7.2 Malicious User – Evidence 1
-![Malicious User 1](../../Evidence/07-Fully-Owned-Machine/malicious.user.1.png)
-
-### 7.3 Malicious User – Evidence 2
-![Malicious User 2](../../Evidence/07-Fully-Owned-Machine/malicious.user.2.png)
-
-### 7.4 Persistence Technique
-![Persistence Technique](../../Evidence/07-Fully-Owned-Machine/persistent.technique.5.png)
-
-### 7.5 User Accounts
-![User Accounts](../../Evidence/07-Fully-Owned-Machine/users.accounts.3.png)
-
-## 8. Evidence Correlation
-
-These screenshots support the investigation of user account activity and potential persistence mechanisms.
-
-The analysis should correlate:
-- Commands used to create or modify user accounts.
-- Account names and associated privileges.
-- Relevant process creation events.
-- Persistence-related artifacts.
-- Execution timestamps and user security context.
-
-The exact persistence mechanism and its impact should be confirmed from the underlying forensic evidence before drawing final conclusions.
+- No logon events for `shuna` or `shion`, so whether the operator ever used them is not in this repository.
+- The passwords set on the new accounts and on `Administrator` are not reproduced, and their strength or reuse is not assessed here.
+- No record of lateral movement to another host. Everything in this stage happens on `TEMPEST`.
